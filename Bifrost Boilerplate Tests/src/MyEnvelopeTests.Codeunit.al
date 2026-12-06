@@ -9,7 +9,7 @@ using System.TestLibraries.Utilities;
 /// status Success, so Foundation can add its UnknownParameter warning, and every error carries a
 /// code from "Bifrost Error Code ori". Items are created with the BIFT-BE prefix.
 /// </summary>
-codeunit 50055 "My Envelope Tests"
+codeunit 50056 "My Envelope Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
@@ -49,7 +49,7 @@ codeunit 50055 "My Envelope Tests"
     begin
         CreateItem(ItemNoTok);
         Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"MyApp.Hello.Get", '', '{"name":"Ada"}'));
-        Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"MyApp.Item.Summary.Get", ItemNoTok, ''));
+        Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"MyApp.ItemSummary.Get", ItemNoTok, ''));
         Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"MyApp.Item.List", '', ''));
         Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"Help.MyApp.Get", '', ''));
     end;
@@ -88,7 +88,7 @@ codeunit 50055 "My Envelope Tests"
         Response: JsonObject;
     begin
         CreateItem(ItemNoTok);
-        Response := Caller.Call(Enum::"Message Type ori"::"MyApp.Item.Summary.Get", ItemNoTok, '{"asOfDate":"26.09.2026"}');
+        Response := Caller.Call(Enum::"Message Type ori"::"MyApp.ItemSummary.Get", ItemNoTok, '{"asOfDate":"26.09.2026"}');
         Caller.AssertErrorCode(Response, 'InvalidParameterFormat');
         Assert.AreEqual('asOfDate', Caller.GetText(Response, 'parameter'), 'parameter');
         Assert.AreEqual('26.09.2026', Caller.GetText(Response, 'received'), 'received');
@@ -97,7 +97,7 @@ codeunit 50055 "My Envelope Tests"
     [Test]
     procedure UnknownItemIsRecordNotFound()
     begin
-        Caller.AssertErrorCode(Caller.Call(Enum::"Message Type ori"::"MyApp.Item.Summary.Get", 'BIFT-BENOPE', ''), 'RecordNotFound');
+        Caller.AssertErrorCode(Caller.Call(Enum::"Message Type ori"::"MyApp.ItemSummary.Get", 'BIFT-BENOPE', ''), 'RecordNotFound');
     end;
 
     [Test]
@@ -120,7 +120,7 @@ codeunit 50055 "My Envelope Tests"
     procedure EveryContractDeclaresTheEnvelope()
     begin
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"MyApp.Hello.Get");
-        Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"MyApp.Item.Summary.Get");
+        Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"MyApp.ItemSummary.Get");
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"MyApp.Item.List");
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Help.MyApp.Get");
     end;

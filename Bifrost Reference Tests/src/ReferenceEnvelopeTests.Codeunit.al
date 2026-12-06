@@ -9,7 +9,7 @@ using System.TestLibraries.Utilities;
 /// status Success, so Foundation can add its UnknownParameter warning, and every error carries a
 /// code from "Bifrost Error Code ori". Fixtures use the BIFT- prefix.
 /// </summary>
-codeunit 90156 "Reference Envelope Tests"
+codeunit 90158 "Reference Envelope Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
@@ -79,8 +79,8 @@ codeunit 90156 "Reference Envelope Tests"
     [Test]
     procedure UnknownAccountIsRecordNotFoundAndNoAccountIsMissing()
     begin
-        Caller.AssertErrorCode(Caller.Call(Enum::"Message Type ori"::"Reference.GLAccount.Overview.Get", 'BIFT-NOPE', ''), 'RecordNotFound');
-        Caller.AssertErrorCode(Caller.Call(Enum::"Message Type ori"::"Reference.GLAccount.Overview.Get", '', '{}'), 'MissingParameter');
+        Caller.AssertErrorCode(Caller.Call(Enum::"Message Type ori"::"Reference.GLAccountOverview.Get", 'BIFT-NOPE', ''), 'RecordNotFound');
+        Caller.AssertErrorCode(Caller.Call(Enum::"Message Type ori"::"Reference.GLAccountOverview.Get", '', '{}'), 'MissingParameter');
     end;
 
     [Test]
@@ -133,7 +133,7 @@ codeunit 90156 "Reference Envelope Tests"
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Reference.Table.Get");
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Reference.Note.Add");
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Help.Reference.Get");
-        Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Reference.GLAccount.Overview.Get");
+        Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Reference.GLAccountOverview.Get");
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Reference.AssetMaintenance.Create");
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Reference.ItemPrice.PreviewAdjustment");
         Caller.AssertEnvelopeContract(Enum::"Message Type ori"::"Reference.ItemPrice.ApplyAdjustment");

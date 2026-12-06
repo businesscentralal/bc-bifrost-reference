@@ -9,7 +9,7 @@ using System.TestLibraries.Utilities;
 /// status Success, and every error carries a code from "Bifrost Error Code ori".
 /// Items are created with the BIFT-LE prefix and no inventory.
 /// </summary>
-codeunit 90157 "Legacy Envelope Tests"
+codeunit 90159 "Legacy Envelope Tests"
 {
     Subtype = Test;
     TestPermissions = Disabled;
@@ -26,7 +26,7 @@ codeunit 90157 "Legacy Envelope Tests"
         Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"Legacy.Stock.Reserve", ItemNoTok, '{"quantity":1,"allowOverStock":true}'));
         Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"Legacy.Stock.Get", ItemNoTok, ''));
         Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"Legacy.Stock.List", '', '{"itemFilter":"BIFT-LE*"}'));
-        Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"Legacy.Stock.CancelReservation", ItemNoTok, ''));
+        Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"Legacy.Stock.CancelReservation", ItemNoTok, '{"expectedCount":1}'));
         Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"Legacy.Stock.ReleaseAll", '', '{"itemFilter":"BIFT-LE*","expectedCount":0}'));
         Caller.AssertOk(Caller.Call(Enum::"Message Type ori"::"Help.Legacy.Get", '', ''));
     end;
