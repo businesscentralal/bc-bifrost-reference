@@ -2,11 +2,59 @@
 
 ## Unreleased
 
+- Merge main while preserving its three-part names and locked price-confirmation transaction, and the template answer envelopes. Renumber this PR’s My Envelope Tests 50055 → 50056, Reference Envelope Tests 90156 → 90158 and Legacy Envelope Tests 90157 → 90159 to avoid main’s registration/effect-audit tests; IDs checked against the merged tree and open PR #19.
+
 - #17: Classify `Legacy.Stock.CancelReservation` as irreversible (codeunit 90101), preserving repeat-safe cancellation. Define its one-item confirmation count and the nonblocked-item count for `Reference.ItemPrice.ApplyAdjustment` in translated help. Map price adjustment to the locked selection counter (codeunit 90018, enumextension 90000), preserve its `expectedItemCount` guard, and keep execution in Foundation's transaction. Update contract codeunit 90020 and cancellation tests 90153; add dispatcher effect/count/help regression codeunit 90157. Require Foundation 28.0.11.669 for the price confirmation interface.
 - Add AL-Go build modes Default and Test. Default compiles the three sample apps and does not build or run tests. Test compiles and runs Bifrost Boilerplate Tests and Bifrost Reference Tests, skips upgrade, and does not sign. The workflow publishes the TestApps and TestResults artifacts and analyzes normal test results when tests run. In Test mode AL-Go names the unsigned product-app artifact `…-TestApps-…` and the test apps `…-TestTestApps-…`, so receipt tooling takes product apps from `TestApps` and test apps from `TestTestApps`. Changes to `.AL-Go/settings.json` and `.github/workflows/**` are full-build patterns, so a pull request that changes only those files still runs Default and Test.
 
 - #4: Rename `MyApp.Item.Summary.Get` → `MyApp.ItemSummary.Get` (enumextension 50000, value 50000) and `Reference.GLAccount.Overview.Get` → `Reference.GLAccountOverview.Get` (enumextension 90000, value 90004), preserving ordinals. Update codeunits 50001/50003/50005/90007/90011, dispatcher tests 50052/90154, contract examples, discovery text, is-IS translations and partner docs together. Product message names must have exactly three parts; adopt Foundation #1037's reusable product-only source guard with no allow-list. Test apps remain exempt.
 
+
+- Fix core#1149 AC03 in `Ref Echo Set Impl` (90000): declare the ignored caller `status` input so `Reference.Echo.Get` returns `status: Success` without an unknown-key warning for that key. Other unknown keys still warn. Strengthen `Reference Envelope Tests` (90158) to reject every warning in this scenario. No Label or public signature changes.
+
+- Give every MyApp, Reference and Legacy v2 answer Foundation's envelope (core#1149): each success answer starts with `"status":"Success"` through the new `SetSuccess` in `My Input` (50000), `Ref Input` (90010) and `Legacy Adapter Input` (90102), so Foundation's `UnknownParameter` warning reaches the caller; every input error carries a `code` and `parameter` through `Reject`; caught write/core errors answer `RespondWithLastError()` (`BusinessCentralError`). Contracts declare `status` first in the response chapter, use `ErrorEntry` with a code for every error, and start every success example with `status`. `Reference.Echo.Get` declares `message`. Label texts are unchanged, so no XLF change. `AssertOk` in both test callers now requires `status` = `Success` as the first key; new `AssertErrorCode`, `AssertWarning`, `AssertEnvelopeContract`; new test codeunits 50056, 90158, 90159. Write types still warn on an unknown key; they refuse once core#1148 is deployed.
+
+#### Changed AL objects (core#1149)
+
+| App | Change | Object | ID | Name |
+| --- | --- | --- | --- | --- |
+| Bifrost Boilerplate Tests | Added | codeunit | 50056 | My Envelope Tests |
+| Bifrost Boilerplate Tests | Changed | codeunit | 50050 | My Test Caller |
+| Bifrost Boilerplate | Changed | codeunit | 50000 | My Input |
+| Bifrost Boilerplate | Changed | codeunit | 50001 | My Item Summary Impl |
+| Bifrost Boilerplate | Changed | codeunit | 50003 | My Item List Impl |
+| Bifrost Boilerplate | Changed | codeunit | 50005 | My Help Get Impl |
+| Bifrost Boilerplate | Changed | codeunit | 50007 | My Hello Get Impl |
+| Bifrost Reference Tests | Added | codeunit | 90158 | Reference Envelope Tests |
+| Bifrost Reference Tests | Added | codeunit | 90159 | Legacy Envelope Tests |
+| Bifrost Reference Tests | Changed | codeunit | 90150 | Ref Test Caller |
+| Bifrost Reference | Changed | codeunit | 90000 | Ref Echo Set Impl |
+| Bifrost Reference | Changed | codeunit | 90001 | Ref Table Get Impl |
+| Bifrost Reference | Changed | codeunit | 90003 | Ref Note Add Impl |
+| Bifrost Reference | Changed | codeunit | 90004 | Ref Note Add Process |
+| Bifrost Reference | Changed | codeunit | 90007 | Ref Help Get Impl |
+| Bifrost Reference | Changed | codeunit | 90010 | Ref Input |
+| Bifrost Reference | Changed | codeunit | 90011 | Ref GLAcc Overview Impl |
+| Bifrost Reference | Changed | codeunit | 90013 | Ref Maint Create Impl |
+| Bifrost Reference | Changed | codeunit | 90014 | Ref Maint Create Process |
+| Bifrost Reference | Changed | codeunit | 90016 | Ref Price Adjust |
+| Bifrost Reference | Changed | codeunit | 90017 | Ref Price Preview Impl |
+| Bifrost Reference | Changed | codeunit | 90018 | Ref Price Apply Impl |
+| Bifrost Reference | Changed | codeunit | 90019 | Ref Price Apply Process |
+| Bifrost Reference | Changed | codeunit | 90020 | Ref Price Contract |
+| Bifrost Reference | Changed | codeunit | 90021 | Ref Exch Rate Get Impl |
+| Bifrost Reference | Changed | codeunit | 90023 | Ref Api Key Set Impl |
+| Legacy App v2 (headless) | Changed | codeunit | 90100 | Legacy Stock Reserve Impl |
+| Legacy App v2 (headless) | Changed | codeunit | 90101 | Legacy Cancel Reserve Impl |
+| Legacy App v2 (headless) | Changed | codeunit | 90102 | Legacy Adapter Input |
+| Legacy App v2 (headless) | Changed | codeunit | 90103 | Legacy Reserve Process |
+| Legacy App v2 (headless) | Changed | codeunit | 90104 | Legacy Cancel Process |
+| Legacy App v2 (headless) | Changed | codeunit | 90105 | Legacy Stock Get Impl |
+| Legacy App v2 (headless) | Changed | codeunit | 90108 | Legacy Stock List Impl |
+| Legacy App v2 (headless) | Changed | codeunit | 90109 | Legacy Release All Impl |
+| Legacy App v2 (headless) | Changed | codeunit | 90110 | Legacy Release All Process |
+| Legacy App v2 (headless) | Changed | codeunit | 90111 | Legacy Help Get Impl |
+| Legacy App v2 (headless) | Changed | codeunit | 90112 | Legacy Stock Contract |
 
 - Keep codeunit 90109 confirmation and bulk release in Foundation's isolated message transaction, preserving rollback and structured HTTP errors after the confirmation locks.
 
