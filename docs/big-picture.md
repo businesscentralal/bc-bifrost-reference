@@ -1,7 +1,6 @@
 # Bifröst reference implementation: big picture for story writers
 
-> Draft 05.12.2026. Read with the portfolio page kept in the private support repository. Lines marked
-> `UNVERIFIED (from architect memory, <date>)` were not found in this repo's `AGENTS.md` or `README.md` on 05.12.2026.
+> Draft 05.12.2026. Read with the portfolio page kept in the private support repository.
 > This repo has no `.claude/CLAUDE.md`.
 
 ## Purpose
@@ -18,13 +17,11 @@ Teaching repository for partners: Business Central extensions that show how to b
 
 ## Neighbours and ownership
 - Follows Foundation's public surface; README pins the Foundation version it teaches (28.0.2 at the time of writing).
-- Public: never name unpublished apps or internal mechanism (help/IP boundary). UNVERIFIED (from architect memory, 16.09.2026).
 
 ## Standing design rules
 | Rule | Date | Source |
 |---|---|---|
-| Freeze lifted; normal work allowed (PR #5 stays manual-only for Gunnar) | 23.10.2026 | UNVERIFIED (memory no-agent-work-unreleased-apps) |
-| Examples follow the three-part name rule (reference#4 renames) | 16.10.2026 | UNVERIFIED (memory) |
+| Examples follow the three-part name rule (reference#4 renames) | 16.10.2026 | [Gunnar’s naming rule, issue #4](https://github.com/businesscentralal/bc-bifrost-reference/issues/4) |
 | Examples show only public Foundation objects | – | README (verified in spirit: "headless inside, message types outside") |
 
 ## Current direction and sequencing
