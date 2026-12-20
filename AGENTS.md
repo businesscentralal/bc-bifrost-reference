@@ -1,5 +1,7 @@
 # AGENTS.md
 
+> **Story writers and checkers:** read [docs/big-picture.md](docs/big-picture.md) first: scope, neighbours, standing design rules with date and source, and what a story in this repository must always state. The cross-app rules are on the portfolio page in the private support repository.
+
 Instructions for coding agents in this repository. Read [BUILDING.md](BUILDING.md) before writing AL; for an existing app also [ADAPTING.md](ADAPTING.md).
 
 - **Start from `MyApp.Hello.Get`** (`Bifrost Boilerplate/src/MessageTypes/MyHelloGetImpl.Codeunit.al`). One enum value + one `Access = Internal` codeunit implementing `"Msg Interface ori"`, `"Msg Discovery ori"` and `"Msg Contract ori"`.
