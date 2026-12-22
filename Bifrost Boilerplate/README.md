@@ -82,7 +82,7 @@ The samples use items on purpose: a template gets copied everywhere, so it must 
 9. **Permission set.** Rename `MY BIFROST APP` (at most 20 characters) and its caption including the is-IS
    text. Add `tabledata ... = RIMD` and `table ... = X` for every table you add; keep `IsEnabled` of each
    type checking the permission that type needs.
-10. **Build, publish, test.** Download symbols (Bifrost Foundation 28.0.2.0 and the base app), build the app
+10. **Build, publish, test.** Download symbols (Bifrost Foundation 28.0.26.0 or later and the base app), build the app
     with CodeCop, UICop and PerTenantExtensionCop (AppSourceCop once you have set your own range, logo and help URL), publish it, then build and publish the test app and run it. All seven
     tests and the two lints (selection card, contract chapters) must pass before you replace the samples - they prove the copy works.
     Then call your renamed `MyApp.Hello.Get` first, then `Help.MyApp.Get` and each type once through the Bifrost API or MCP server: one
@@ -101,6 +101,12 @@ The samples use items on purpose: a template gets copied everywhere, so it must 
 - **Unused `Get` procedures** in `MyInput` (for example `GetRequiredDecimal`), with their Labels, so that the
   Labels left all appear in an `errors` chapter. Never delete `ReadRequest`.
 - **Never delete** `MyApp.Hello.Get`, `Help.MyApp.Get`, `MyRegistration`, the permission set, the test caller or the lints.
+
+## HTTP registration
+
+`My Registration` calls `AddApp(Apps, AppId, AppName, SetupPageId, HttpRequired)`, which requires Foundation **28.0.26.0** or later in both the app and test app dependencies. The boilerplate passes 0 for no setup page and **false** for `HttpRequired`: its source has no outbound `HttpClient` calls. Set the flag to true only when your app itself makes those calls, and record the source evidence beside `AddApp`. Calls owned by another extension and Foundation licensing calls do not count.
+
+When `HttpRequired` is false and HTTP is off, the Bifrost Setup wizard shows **Not needed** (is-IS **Ekki þörf**). The app does not block **Next**, and **Enable HTTP for all apps** skips it. Reference passes true because its exchange-rate client sends HTTP; Legacy v2, like the boilerplate, passes false.
 
 ## When the app grows
 
