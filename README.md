@@ -4,6 +4,8 @@
 
 Business Central extensions that show how to build on Bifröst Foundation 28.0.2. Each operation is a *message type*: an enum value plus one codeunit that runs the call, helps an agent find it, and describes how to call it. Integrations, MCP hosts, AI agents and Orchestrator playbooks call it the same way. Product documentation: <https://docs.bifrost.origo.is>.
 
+> `main` needs Bifrost Foundation 28.0.26, which is not published yet.
+
 ## Learn it in four steps
 
 | # | Read | What it teaches |

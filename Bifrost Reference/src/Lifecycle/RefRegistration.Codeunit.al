@@ -11,7 +11,8 @@ using Origo.Bifrost;
 /// the app's name on Bifrost App Secrets. A dependent app never shows a notification of its own
 /// for HTTP or credentials; it registers here and Foundation aggregates.
 ///
-/// Every Bifröst app has exactly one of these. The last argument is the app's own setup page.
+/// Every Bifröst app has exactly one of these. The fourth argument is the app's own setup page;
+/// the fifth says whether the app itself needs outbound HTTP.
 /// The inherent Execute grant exists only for metadata registration.
 /// </summary>
 codeunit 90006 "Ref Registration"
@@ -27,6 +28,8 @@ codeunit 90006 "Ref Registration"
         AppInfo: ModuleInfo;
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
-        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), Page::"Ref Setup");
+        // HttpRequired: src/ExchangeRates/RefRatesClient.Codeunit.al, TrySend, owns Client.Send.
+        // Foundation licensing calls belong to Foundation and do not determine this flag.
+        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), Page::"Ref Setup", true);
     end;
 }

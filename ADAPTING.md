@@ -77,6 +77,8 @@ Add the Foundation dependency and a `src/MessageTypes/` folder:
 
 Ship it as an upgrade: same app id, higher version. Every tenant then needs Bifrost Foundation.
 
+**Register the app's own HTTP requirement.** With Foundation **28.0.26.0** or later, subscribe to `OnRegisterApps` and call `AddApp(Apps, AppId, AppName, SetupPageId, HttpRequired)`. Pass 0 for no setup page. Set `HttpRequired` to true only when this app owns outbound `HttpClient` calls; calls it starts in another extension and Foundation licensing calls do not count. Search the app's source, including its internal core and any dependency that owns the HTTP call, and state the evidence beside `AddApp`. Legacy v2 has no own `HttpClient` use and passes false. When false and HTTP is off, the wizard shows **Not needed** (is-IS **Ekki þörf**), this app does not block **Next**, and **Enable HTTP for all apps** skips it. Raise the Foundation dependency in both the app and its tests to at least **28.0.26.0** for this overload.
+
 | Caller | How |
 |---|---|
 | Your own page | Asks the person, then calls the core (or its own message type, below). |

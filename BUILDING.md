@@ -16,7 +16,7 @@ Before the mechanics: an operation is a promise to someone you will never meet, 
 
 The rest of this guide is how to build each of these. The test of all seven is the same: ask a fresh agent in plain words, and watch whether it picks your operation, uses it correctly the first time, and asks before anything it can't undo.
 
-**Read the real Foundation symbols before you write code. Never guess a signature.** Everything here is checked against Bifrost Foundation 28.0.2 and the apps in this repository.
+**Read the real Foundation symbols before you write code. Never guess a signature.** These apps require Bifrost Foundation **28.0.26.0** or later for the five-parameter `AddApp` overload.
 
 ## 1. One type = one enum value + one codeunit
 
@@ -82,7 +82,7 @@ Each comes from a failure in live agent testing.
 
 **Platform**
 
-14. Register the app with `App Registry ori`, even without a setup page (pass 0), so the Bifrost Setup wizard can switch on outbound HTTP for it. The subscriber needs `InherentPermissions = X;` and `InherentEntitlements = X;` (§6).
+14. Register the app with `App Registry ori`, even without a setup page (pass 0), and declare whether its own code needs outbound HTTP with `HttpRequired`. The subscriber needs `InherentPermissions = X;` and `InherentEntitlements = X;` (§6).
 15. At most one action on Foundation's `Setup ori` page; your settings live on your own page. No HTTP, credential or setup notifications of your own.
 16. Descriptions, contract text and errors are shown to every caller: keep personal data out. Request bodies are kept in the message log: send and store only what the type needs.
 
@@ -193,7 +193,7 @@ A success answer carries `"status": "Success"` as its first key: answer through 
 
 **Before the first call:** someone must approve the Terms of Use in the Bifrost Setup wizard. Until then every call answers `"code": "EULA_REQUIRED"` ("EULA approval is required before Bifrost calls can be processed."). Then the trial must be started in Bifrost Setup; until it is, calls to your types answer "Bifrost trial has not been started", and tests fail with that text.
 
-**`App Registry ori`:** subscribe to `OnRegisterApps` and call `AddApp(Apps, AppInfo.Id(), AppName, SetupPageId)`.
+**`App Registry ori`:** subscribe to `OnRegisterApps` and call `AddApp(Apps, AppInfo.Id(), AppName, SetupPageId, HttpRequired)`. This overload requires Foundation **28.0.26.0** or later in both the app and test app dependencies. Pass true only when your app itself makes outbound `HttpClient` calls. Foundation licensing calls and HTTP owned by another extension do not count. State the source evidence at the call: Boilerplate and Legacy v2 have no own `HttpClient` use and pass false; Reference passes true because `Ref Rates Client.TrySend` calls `Client.Send`. When false and HTTP is off, the wizard shows **Not needed** (is-IS **Ekki þörf**), the app does not block **Next**, and **Enable HTTP for all apps** skips it. If HTTP was enabled manually, the status remains **Enabled**.
 
 **Registration contract:** every `OnRegisterApps` subscriber must declare both `InherentPermissions = X;` and `InherentEntitlements = X;`. Foundation's inherent Execute on `App Registry ori` does not grant Execute on a subscriber in a dependent app. This grant is only for metadata registration: module information plus `AddApp` on the temporary registry record. It grants no business actions or cross-extension `tabledata` access. Never add HTTP, credentials, licence/EULA, settings, jobs or business-data writes to a registration subscriber. Never silently drop an app from discovery because a permission is missing. The subscriber must do nothing but register.
 

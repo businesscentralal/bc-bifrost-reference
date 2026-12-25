@@ -27,6 +27,8 @@ codeunit 50055 "My Registration Tests"
         AppId: Guid;
         FirstCount: Integer;
         RepeatedCount: Integer;
+        FirstHttpRequired: Boolean;
+        RepeatedHttpRequired: Boolean;
     begin
         // Story #6, AC08 | Time: independent of Today/WorkDate | Risk: other installed subscribers
         // [GIVEN] Only the Foundation licence administrator role.
@@ -38,15 +40,22 @@ codeunit 50055 "My Registration Tests"
         AppRegistry.GetApps(TempApps);
         TempApps.SetRange("App Id", AppId);
         FirstCount := TempApps.Count();
+        TempApps.FindFirst();
+        FirstHttpRequired := TempApps."Http Required";
         TempApps.Reset();
         AppRegistry.GetApps(TempApps);
         TempApps.SetRange("App Id", AppId);
         RepeatedCount := TempApps.Count();
+        TempApps.FindFirst();
+        RepeatedHttpRequired := TempApps."Http Required";
         PermissionsMock.Stop();
 
         // [THEN] The boilerplate app is present exactly once on each discovery.
         Assert.AreEqual(1, FirstCount, 'The restricted user must discover the boilerplate app.');
         Assert.AreEqual(1, RepeatedCount, 'Boilerplate registration must remain repeat-safe.');
+        // Issue #20 AC1: no own outbound HTTP, including after repeated discovery.
+        Assert.IsFalse(FirstHttpRequired, 'The boilerplate must register HTTP as not required.');
+        Assert.IsFalse(RepeatedHttpRequired, 'Repeated discovery must keep HTTP not required.');
     end;
 
     /// <summary>Confirms metadata registration does not grant access to the Item data used by sample operations.</summary>

@@ -20,6 +20,8 @@ codeunit 90107 "Legacy Adapter Registration"
         AppInfo: ModuleInfo;
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
-        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), 0);
+        // HttpRequired: searching Legacy App v2 (headless)/src, including Logic, finds no own HttpClient use.
+        // Foundation licensing calls belong to Foundation and do not count for this app.
+        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), 0, false);
     end;
 }
