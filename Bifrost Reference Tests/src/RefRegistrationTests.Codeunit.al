@@ -30,6 +30,10 @@ codeunit 90156 "Ref Registration Tests"
         LegacyCount: Integer;
         RepeatedReferenceCount: Integer;
         RepeatedLegacyCount: Integer;
+        ReferenceHttpRequired: Boolean;
+        LegacyHttpRequired: Boolean;
+        RepeatedReferenceHttpRequired: Boolean;
+        RepeatedLegacyHttpRequired: Boolean;
     begin
         // Story #6, AC08 | Time: independent of Today/WorkDate | Risk: other installed subscribers
         // [GIVEN] Only the Foundation licence administrator role, without All Objects or sample roles.
@@ -38,18 +42,26 @@ codeunit 90156 "Ref Registration Tests"
         PermissionsMock.Start();
         PermissionsMock.SetExactPermissionSet('BIFROST LicAdm ori');
 
-        // [WHEN] The real public registry entry point raises OnRegisterTempApps twice.
+        // [WHEN] The real public registry entry point raises OnRegisterApps twice.
         AppRegistry.GetApps(TempApps);
         TempApps.SetRange("App Id", ReferenceAppId);
         ReferenceCount := TempApps.Count();
+        TempApps.FindFirst();
+        ReferenceHttpRequired := TempApps."Http Required";
         TempApps.SetRange("App Id", LegacyAppId);
         LegacyCount := TempApps.Count();
+        TempApps.FindFirst();
+        LegacyHttpRequired := TempApps."Http Required";
         TempApps.Reset();
         AppRegistry.GetApps(TempApps);
         TempApps.SetRange("App Id", ReferenceAppId);
         RepeatedReferenceCount := TempApps.Count();
+        TempApps.FindFirst();
+        RepeatedReferenceHttpRequired := TempApps."Http Required";
         TempApps.SetRange("App Id", LegacyAppId);
         RepeatedLegacyCount := TempApps.Count();
+        TempApps.FindFirst();
+        RepeatedLegacyHttpRequired := TempApps."Http Required";
         PermissionsMock.Stop();
 
         // [THEN] Neither app is silently omitted or duplicated by repeated registration.
@@ -57,6 +69,11 @@ codeunit 90156 "Ref Registration Tests"
         Assert.AreEqual(1, LegacyCount, 'The restricted user must discover Legacy App.');
         Assert.AreEqual(1, RepeatedReferenceCount, 'Reference registration must remain repeat-safe.');
         Assert.AreEqual(1, RepeatedLegacyCount, 'Legacy registration must remain repeat-safe.');
+        // Issue #20 AC1: Reference owns outbound HTTP; Legacy does not.
+        Assert.IsTrue(ReferenceHttpRequired, 'Reference must register HTTP as required.');
+        Assert.IsFalse(LegacyHttpRequired, 'Legacy must register HTTP as not required.');
+        Assert.IsTrue(RepeatedReferenceHttpRequired, 'Repeated discovery must keep Reference HTTP required.');
+        Assert.IsFalse(RepeatedLegacyHttpRequired, 'Repeated discovery must keep Legacy HTTP not required.');
     end;
 
     /// <summary>Confirms metadata registration does not grant permission to write sample administration data.</summary>

@@ -16,7 +16,7 @@ Teaching repository for partners: Business Central extensions that show how to b
 - Anything that only works with unpublished Foundation behaviour.
 
 ## Neighbours and ownership
-- Follows Foundation's public surface; README pins the Foundation version it teaches (28.0.2 at the time of writing).
+- Follows Foundation's public surface; README pins the Foundation version it teaches (28.0.26 at the time of writing).
 
 ## Standing design rules
 | Rule | Date | Source |
